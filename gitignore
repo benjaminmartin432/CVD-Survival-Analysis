@@ -1,0 +1,39 @@
+# ── R cache and history ───────────────────────────────────────────────────────
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+
+# ── R Markdown / Quarto cache and rendered outputs ───────────────────────────
+# Cache directories (re-generated on render; should not be version controlled)
+*_cache/
+*_files/
+
+# Rendered HTML/PDF outputs (generated from source; not source themselves)
+*.html
+*.pdf
+
+# ── renv (if used for package management) ────────────────────────────────────
+renv/library/
+renv/staging/
+renv/sandbox/
+
+# ── NHANES downloaded data ────────────────────────────────────────────────────
+# nhanesA caches downloaded XPT files locally; exclude to avoid committing
+# large binary CDC data files to the repository.
+# Users reproduce the data by running the script with an internet connection.
+*.XPT
+*.xpt
+
+# ── OS-generated files ────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ── Temporary and editor files ────────────────────────────────────────────────
+*.tmp
+*.log
+*.swp
+*~
+.idea/
+.vscode/

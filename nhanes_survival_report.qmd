@@ -1,7 +1,7 @@
 ---
 title: "Cardiometabolic Risk Factors and Cardiovascular Disease: A Survival Analysis of NHANES Data"
 author: "Ben Martin"
-date: 29-05-26
+date: last-modified
 format:
   html:
     toc: true
@@ -178,7 +178,7 @@ surv_obj <- Surv(time  = df_analysis$time_years,
 
 Cardiovascular disease (CVD) remains the leading cause of mortality in the United States. Using data from the 2013–2014 National Health and Nutrition Examination Survey (NHANES), this analysis examines the association between key cardiometabolic risk factors, including diabetes, obesity, hypertension, dyslipidaemia, and smoking, and time to CVD onset in a nationally representative adult sample. Survival analysis methods including Kaplan-Meier estimation, Cox proportional hazards regression, and restricted mean survival time were applied. Diabetes, smoking, and female sex were independently associated with altered CVD-free survival across composite and cause-specific outcomes. These findings are consistent with established epidemiological evidence and demonstrate the utility of survival methods for characterising cardiometabolic risk in cross-sectional health survey data.
 
----
+***
 
 ## 1. Background
 
@@ -188,7 +188,7 @@ Key modifiable cardiometabolic risk factors, including elevated body mass index 
 
 This analysis uses NHANES 2013–2014 data to address the following research question: **Do cardiometabolic risk factors independently predict time to CVD onset in a nationally representative US adult sample, and what is the absolute magnitude of their effects?**
 
----
+***
 
 ## 2. Methods
 
@@ -229,7 +229,7 @@ The analytic sample was restricted to adults aged 20 years and older with comple
 
 All analyses were conducted in R (version 4.5.3). Key packages: `survival`, `survminer`, `broom`, `gtsummary`.
 
----
+***
 
 ## 3. Results
 
@@ -274,12 +274,12 @@ The analytic sample comprised `r n_total` adults (mean age `r mean_age` years), 
 
 ### 3.2 Kaplan-Meier Survival Curves
 
-Kaplan-Meier curves stratified by key exposures are shown below. The log-rank test was used to assess whether survival distributions differed significantly between groups.
+Kaplan-Meier curves by key exposures are shown below. The log-rank test was used to assess whether survival distributions differed significantly between groups.
 
 ```{r}
 #| label: km-diabetes
 #| echo: false
-#| fig-cap: "Figure 1. Kaplan-Meier CVD-free survival curves by diabetes status. Shading indicates 95% confidence intervals."
+#| fig-cap: "Figure 1a. Kaplan-Meier CVD-free survival curves by diabetes status. Shading indicates 95% confidence intervals."
 #| fig-height: 7
 
 km_diabetes <- survfit(surv_obj ~ diabetes, data = df_analysis)
@@ -301,7 +301,7 @@ ggsurvplot(km_diabetes, data = df_analysis,
 ```{r}
 #| label: km-smoking
 #| echo: false
-#| fig-cap: "Figure 2. Kaplan-Meier CVD-free survival curves by smoking status."
+#| fig-cap: "Figure 1b. Kaplan-Meier CVD-free survival curves by smoking status."
 #| fig-height: 7
 
 km_smoke <- survfit(surv_obj ~ smoker, data = df_analysis)
@@ -323,7 +323,7 @@ ggsurvplot(km_smoke, data = df_analysis,
 ```{r}
 #| label: km-bmi
 #| echo: false
-#| fig-cap: "Figure 3. Kaplan-Meier CVD-free survival curves by BMI category."
+#| fig-cap: "Figure 1c. Kaplan-Meier CVD-free survival curves by BMI category."
 #| fig-height: 7
 
 km_bmi <- survfit(surv_obj ~ bmi_cat, data = df_analysis)
@@ -341,10 +341,11 @@ ggsurvplot(km_bmi, data = df_analysis,
            palette = c('#264653', '#2A9D8F', '#E9C64A','#E76F51'),
            ggtheme = theme_bw())
 ```
+
 ```{r}
 #| label: km-htn
 #| echo: false
-#| fig-cap: "Figure 4. Kaplan-Meier CVD-free survival curves by Hypertension status."
+#| fig-cap: "Figure 1d. Kaplan-Meier CVD-free survival curves by Hypertension status."
 #| fig-height: 7
 km_hypertension <- survfit(surv_obj ~ hypertension, data = df_analysis)
 ggsurvplot(km_hypertension, data = df_analysis, 
@@ -365,7 +366,7 @@ ggsurvplot(km_hypertension, data = df_analysis,
 ```{r}
 #| label: km-chol
 #| echo: false
-#| fig-cap: "Figure 5. Kaplan-Meier CVD-free survival curves by Cholesterol status."
+#| fig-cap: "Figure 1e. Kaplan-Meier CVD-free survival curves by Cholesterol status."
 #| fig-height: 7
 km_chol <- survfit(surv_obj ~ high_chol, data = df_analysis)
 ggsurvplot(km_chol, data = df_analysis, 
@@ -383,10 +384,11 @@ ggsurvplot(km_chol, data = df_analysis,
            ggtheme = theme_bw())
 
 ```
+
 ```{r}
 #| label: km-sex
 #| echo: false
-#| fig-cap: "Figure 6. Kaplan-Meier CVD-free survival curves by Sex."
+#| fig-cap: "Figure 1f. Kaplan-Meier CVD-free survival curves by Sex."
 #| fig-height: 7
 km_sex <- survfit(surv_obj ~ sex, data = df_analysis)
 ggsurvplot(km_sex, data = df_analysis, 
@@ -404,9 +406,10 @@ ggsurvplot(km_sex, data = df_analysis,
            ggtheme = theme_bw())
 
 ```
-Participants with diabetes showed markedly shorter CVD-free survival compared to those without diabetes (log-rank p < 0.001, Figure 1). Ever-smokers, participants with a normal cholesterol, and men also showed shorter CVD-free survival compared to their other groups (p < 0.001, Figures 2, 5, 6). Participants in the normal BMI category and hypertensive participants showed insignificant differences in their CVD-free survival (p = 0.14, p = 0.18, Figures 3, 4), although a similar early onset can be observed in the Obese BMI category.
+Participants with diabetes showed markedly shorter CVD-free survival compared to those without diabetes (log-rank p < 0.001, Figure 1a). Ever-smokers, participants with a normal cholesterol, and men also showed shorter CVD-free survival compared to their other groups (p < 0.001, Figures 1b, 1e, 1f). Participants in the normal BMI category and hypertensive participants showed insignificant differences in their CVD-free survival (p = 0.14, p = 0.18, Figures 1c, 1d), although a similar early onset can be observed in the Obese BMI category.
 
 ### 3.3 Cox Proportional Hazards Regression
+Cox proportional hazards simultaneously estimate the association between multiple exposures and the outcome while adjusting for all other variables in the model. The model itself is semi-parametric, making no assumptions about the shape of the underlying hazard function over time, but assumes that each covariate has a constant impact on the hazard function known as the hazard ratio (HR). A HR > 1 indicates a higher rate of CVD compared to the reference group, a HR < 1 indicates a lower rate. The model adjusts for all covariates simultaneously providing a stronger basis for causal inference than unadjusted comparisons. The model was adjusted for age and sex, with ethnicity being excluded due to fewer observations for smaller categories (see Limitations, section 4.2). 
 
 ```{r}
 #| label: cox-adjusted
@@ -443,7 +446,7 @@ tidy(cox_adjusted, exponentiate = TRUE, conf.int = TRUE) |>
 ```{r}
 #| label: forest-plot
 #| echo: false
-#| fig-cap: "Figure 7. Forest plot of adjusted hazard ratios (95% CI). Red points indicate p < 0.05. Model adjusted for age and sex."
+#| fig-cap: "Figure 2a. Forest plot of adjusted hazard ratios (95% CI). Red points indicate p < 0.05. Model adjusted for age and sex."
 #| fig-height: 7
 
 forest_data <- tidy(cox_adjusted, exponentiate = TRUE, conf.int = TRUE) |>
@@ -478,9 +481,10 @@ ggplot(forest_data,
   theme(legend.position = "bottom")
 ```
 
-In the multivariable Cox model (Table 2, Figure 4), diabetes (Yes vs No) (p < 0.001, HR = 2.03 95% CI = (1.49-2.77)) was the strongest independent predictor of CVD, with a substantially elevated hazard compared to those without diabetes. Ever-smoking and sex were also significantly associated (p < 0.05) with earlier CVD onset. BMI, hypertension, and cholesterol showed weaker or non-significant associations after adjustment, suggesting that some of their effect may be mediated through the other risk factors in the model.
+In the multivariable Cox model (Table 2, Figure 2a), diabetes (Yes vs No) (p < 0.001, HR = 2.03 95% CI = (1.49-2.77)) was the strongest independent predictor of CVD, with a substantially elevated hazard compared to those without diabetes. Ever-smoking and sex were also significantly associated (p < 0.05) with earlier CVD onset. BMI, hypertension, and cholesterol showed weaker or non-significant associations after adjustment, suggesting that some of their effect may be mediated through the other risk factors in the model.
 
 ### 3.4 Proportional Hazards Assumption Diagnostics
+A key assumption of the Cox model is that the HR for each covariate remains constant over time. If the assumption is violated, the HR becomes a misleading summary of an effect that changes over time. For example, if there is an excess of CVD associated with obesity in younger age groups that evens out with time, the HR will understate the effect in younger participants and overstate it in older participants. To test this assumption, we use Schoenfeld residuals. At each time point the residual is the difference between the observed value and its expected value. If the assumption holds, the residuals should show no systematic trend across the sample. A significant value (p < 0.05) for an individual exposure indicates an effect that is violating the assumption. The test includes a GLOBAL row which combines all test results indicating whether there are any violations anywhere in the model.
 
 ```{r}
 #| label: ph-test
@@ -507,7 +511,7 @@ as.data.frame(ph_test$table) |>
 ```{r}
 #| label: ph-plots
 #| echo: false
-#| fig-cap: "Figure 8. Schoenfeld residual plots. A flat smoother (no time trend) indicates the proportional hazards assumption holds."
+#| fig-cap: "Figure 3. Schoenfeld residual plots. A flat smoother (no time trend) indicates the proportional hazards assumption holds."
 #| fig-height: 7
 
 n_terms <- nrow(ph_test$table) - 1L
@@ -568,7 +572,7 @@ tidy(cox_stratified, exponentiate = TRUE, conf.int = TRUE) |>
 ```{r}
 #| label: stratified forest plots
 #| echo: false
-#| fig-cap: "Figure 7b. Forest plot of adjusted and stratified hazard ratios (95% CI). Red points indicate p < 0.05. Model adjusted for age, diabetes and sex are stratified"
+#| fig-cap: "Figure 2b. Forest plot of adjusted and stratified hazard ratios (95% CI). Red points indicate p < 0.05. Model adjusted for age, diabetes and sex are stratified"
 #| fig-height: 7
 
 forest_stratified <- tidy(cox_stratified, exponentiate = TRUE, conf.int = TRUE) |>
@@ -600,7 +604,7 @@ ggplot(forest_stratified, aes(x = estimate, y = reorder(term, estimate), colour 
   theme_bw(base_size=12) +
   theme(legend.position = 'bottom')
 ```
-After stratifying the model for sex and diabetes, smoking becomes the exposure with the most significant association with changes in risk for CVD (p = 0.004, HR = 1.53 (1.14 - 2.04)). High cholesterol also shows significant association with changes in risk for CVD, but predicts a decreased risk for CVD (p = 0.08, HR = 0.64(0.46 - 0.89)) as seen in Table 3b and Figure 4b. Other exposures, BMI and Hypertension continued to show insignificant association with changes in risk for CVD onset. 
+After stratifying the model for sex and diabetes, smoking becomes the exposure with the most significant association with changes in risk for CVD (p = 0.004, HR = 1.53 (1.14 - 2.04)). High cholesterol also shows significant association with changes in risk for CVD, but predicts a decreased risk for CVD (p = 0.08, HR = 0.64(0.46 - 0.89)) as seen in Table 3b and Figure 2b. Other exposures, BMI and Hypertension continued to show insignificant association with changes in risk for CVD onset. 
 
 
 ### 3.5 Absolute Effect Measures: Restricted Mean Survival Time
@@ -726,6 +730,7 @@ bind_rows(cs_chd, cs_angina, cs_mi) |>
 ```{r}
 #| label: cs-function
 #| echo: false
+#| results: asis
 
 
 run_cause_specific <- function(time_var, event_var, label, sig_threshold = 0.05){
@@ -891,36 +896,43 @@ palette_lookup <- list(
 ```{r}
 #| label: chd-cs-results
 #| echo: false
-#| fig-cap: "Figures 9a-d. Cumulative Incidence of Coronary Heart Disease by various significantly associated risk factors"
+#| fig-cap: "Figures 4a-d. Cumulative Incidence of Coronary Heart Disease by various significantly associated risk factors"
 #| fig-height: 7
+#| results: asis
 run_cause_specific('chd_time', 'chd_event', 'Coronary Heart Disease')
 ```
+
 ```{r}
 #| label: angina-cs-results
 #| echo: false
-#| fig-cap: "Figures 10a-d. Cumulative Incidence of Angina by various significantly associated risk factors"
+#| fig-cap: "Figures 5a-d. Cumulative Incidence of Angina by various significantly associated risk factors"
 #| fig-height: 7
+#| results: asis
 run_cause_specific('angina_time', 'angina_event', 'Angina', sig_threshold = 0.1)
 ```
+
 ```{r}
 #| label: mi-cs-results
 #| echo: false
-#| fig-cap: "Figures 11a-c. Cumulative Incidence of Heart Attacks by various significantly associated risk factors"
+#| fig-cap: "Figures 6a-c. Cumulative Incidence of Heart Attacks by various significantly associated risk factors"
 #| fig-height: 7
+#| results: asis
 run_cause_specific('mi_time', 'mi_event', 'Heart Attack')
 ```
 
-Higher blood cholesterol (p = 0.008, HR = 0.64 (0.46-0.89)), diabetes (p < 0.001, HR = 2.02 (1.48-2.74)), smoking (p = 0.004, HR = 1.53 (1.15-2.05)), and sex differences (p < 0.001, HR = 0.60 (0.45-0.81)) were noted as terms associated with increased risks for CHD (Table 6a), whilst other variables (BMI and hypertension) showed no significant changes in risk for CHD. All selected variables showed significant differences in RMST compared to their reference groups (Table 6b), the largest of which being diabetes (Diff = -1.75 (-2.45, -1.05)), followed by sex (Diff = 1.07 (0.65 - 1.49)), smoking (Diff = -0.87 (-1.28 - -0.45)) and high blood cholesterol (Diff = 0.86 (0.44 - 1.28)). All selected variables showed significantly increased (p < 0.05) cumulative incidence (Figures 9a-d).
+Higher blood cholesterol (p = 0.008, HR = 0.64 (0.46-0.89)), diabetes (p < 0.001, HR = 2.02 (1.48-2.74)), smoking (p = 0.004, HR = 1.53 (1.15-2.05)), and sex differences (p < 0.001, HR = 0.60 (0.45-0.81)) were noted as terms associated with increased risks for CHD (Table 6a), whilst other variables (BMI and hypertension) showed no significant changes in risk for CHD. All selected variables showed significant differences in RMST compared to their reference groups (Table 6b), the largest of which being diabetes (Diff = -1.75 (-2.45, -1.05)), followed by sex (Diff = 1.07 (0.65 - 1.49)), smoking (Diff = -0.87 (-1.28 - -0.45)) and high blood cholesterol (Diff = 0.86 (0.44 - 1.28)). All selected variables showed significantly increased (p < 0.05) cumulative incidence (Figures 4a-d).
 
-Diabetes (p = 0.003, HR = 2.24 (1.32 - 3.82)), and sex (p = 0.012, HR = 0.51 (0.30 - 0.86)) were noted as having significantly changed risks (p < 0.05) for angina. Obesity (combined BMI underweight, normal, overweight vs obese - p = 0.067, HR = 1.59 (.97 - 2.61)) and hypertension (p = 0.069, HR = 0.67 (0.37 - 1.05)) were noted as approaching significance (p < 0.1) and were also included in downstream analysis.  Diabetes showed the largest difference in RMST compared to its reference group (Diff = -0.73 (-1.19, -0.27)), followed by sex (Diff = 0.39 (0.14, 0.63)), obesity (Diff = -0.35 (-0.62, - -0.08)), and hypertension (Diff = 0.15 (-0.12, 0.43)) which did not show a significant difference in RMST compared to its reference group. All selected variables showed significantly increased (p < 0.05) cumulative incidence of angina compared to their reference groups (Figures 10a-d).
+Diabetes (p = 0.003, HR = 2.24 (1.32 - 3.82)), and sex (p = 0.012, HR = 0.51 (0.30 - 0.86)) were noted as having significantly changed risks (p < 0.05) for angina. Obesity (combined BMI underweight, normal, overweight vs obese - p = 0.067, HR = 1.59 (.97 - 2.61)) and hypertension (p = 0.069, HR = 0.67 (0.37 - 1.05)) were noted as approaching significance (p < 0.1) and were also included in downstream analysis.  Diabetes showed the largest difference in RMST compared to its reference group (Diff = -0.73 (-1.19, -0.27)), followed by sex (Diff = 0.39 (0.14, 0.63)), obesity (Diff = -0.35 (-0.62, - -0.08)), and hypertension (Diff = 0.15 (-0.12, 0.43)) which did not show a significant difference in RMST compared to its reference group. All selected variables showed significantly increased (p < 0.05) cumulative incidence of angina compared to their reference groups (Figures 5a-d).
 
-Diabetes (p < 0.001, HR = 2.81 (1.81 - 4.38)), smoking (p < 0.001, HR = 2.66 (1.68, 4.21)) and sex (p = 0.014, HR = 0.58 (0.37 - 0.90)) were variables with significantly changed risks (p < 0.05) for heart attacks (Table 8a). All selected variables showed significant (p < 0.05) difference in RMST compared to their reference groups (Table 8b), diabetes showed the largest difference (Diff = -1.20 (-1.72, -0.67)), followed by smoking (Diff = -0.83 (-1.13 - -0.52)), and sex (Diff = 0.68 (0.37 - 0.98)). All selected variables showed significantly increased (p < 0.05) cumulative incidence (Figures 11a-c).
+Diabetes (p < 0.001, HR = 2.81 (1.81 - 4.38)), smoking (p < 0.001, HR = 2.66 (1.68, 4.21)) and sex (p = 0.014, HR = 0.58 (0.37 - 0.90)) were variables with significantly changed risks (p < 0.05) for heart attacks (Table 8a). All selected variables showed significant (p < 0.05) difference in RMST compared to their reference groups (Table 8b), diabetes showed the largest difference (Diff = -1.20 (-1.72, -0.67)), followed by smoking (Diff = -0.83 (-1.13 - -0.52)), and sex (Diff = 0.68 (0.37 - 0.98)). All selected variables showed significantly increased (p < 0.05) cumulative incidence (Figures 6a-c).
 
 ### 3.6b Cause specific analysis adjusting for PH violations
+Each CVD outcome had the assumption of Proportional Hazards tested using the same procedure (testing for significant violations of proportionality with Schoenfeld residuals) as earlier in this analysis. Variables are iteratively stratified if they are found to be significant and not included in downstream analysis (HRs, RMST, CI curves), such analysis that includes stratified variables can be found earlier and should not be meaningfully different.
 
 ```{r}
 #| label: cs-ph-function
 #| echo: false
+#| results: asis
 run_cause_specific_ph <- function(time_var, event_var, label, sig_threshold = 0.05,
                                   ph_threshold = 0.05, max_iter = 10){
   df_cs <- df_analysis |>
@@ -930,6 +942,13 @@ run_cause_specific_ph <- function(time_var, event_var, label, sig_threshold = 0.
   df_cs$cs_time <- df_cs[[time_var]]
   df_cs$cs_event <- df_cs[[event_var]]
   
+    pre_cat <- function(...) {
+    cat("<pre>")
+    cat(...)
+    cat("</pre>\n")
+  }
+
+  
   covariate_vars <- c('bmi_obese', 'hypertension', 'high_chol', 'diabetes', 'smoker',
                       'age', 'sex')
   strata_vars <- character(0)
@@ -937,7 +956,7 @@ run_cause_specific_ph <- function(time_var, event_var, label, sig_threshold = 0.
   repeat{
     iter <- iter + 1
     if (iter > max_iter){
-      cat('WARNING: Maximum iterations reached, PH assumption may still be violated')
+      pre_cat('WARNING: Maximum iterations reached, PH assumption may still be violated')
       break
     }
     rhs <- paste(c(covariate_vars, if (length(strata_vars) > 0){paste0('strata(', strata_vars, ')')}),
@@ -946,21 +965,34 @@ run_cause_specific_ph <- function(time_var, event_var, label, sig_threshold = 0.
     cox_iter <- coxph(formula_iter, data = df_cs)
     ph_iter <- cox.zph(cox_iter)
     
-    cat('Checking Proportional Hazards assumption. Iteration: ', iter, '\n')
-    if(length(strata_vars) > 0){cat('Current strata: ', paste(strata_vars, collapse = ', '), '\n')}
-    cat('Current covariates: ', paste(covariate_vars, collapse = ', '), '\n')
-    print(ph_iter$table)
+    header <- paste0('Checking Proportional Hazards assumption. Iteration: ', iter, '\n',
+                     if (length(strata_vars) > 0) paste0('Current strata: ', paste(strata_vars, collapse = ','), '\n'),
+                     'Current covariates: ', paste(covariate_vars, collapse = ', '), '\n')
+    
+    
+    pre_cat(header)
     
     ph_table <- ph_iter$table[rownames(ph_iter$table) != 'GLOBAL', ,drop = FALSE]
     global_p <- ph_iter$table['GLOBAL', 'p']
     min_viol_p <- min(ph_table[, 'p'], na.rm = TRUE)
     
+    ph_table_df <- as.data.frame(ph_table)
+    ph_table_df |>
+      tibble::rownames_to_column("Variable") |>
+      knitr::kable(
+        caption = paste( "PH test results - iteration", iter)) |>
+      kableExtra::kable_styling(
+        bootstrap_options = c("striped", "hover", "condensed"),
+    full_width = FALSE) |>
+      as.character() |>
+      cat()
+
     if (min_viol_p >= ph_threshold) {
       if (global_p < ph_threshold) {
-        cat('NOTE: No covariates are violating PH but global test is significant, this may indicate a combined effect\n')
+        pre_cat('NOTE: No covariates are violating PH but global test is significant, this may indicate a combined effect\n')
       }
       else{
-        cat('PH assumption satisfied (all individual p >=', ph_threshold, ', global p =', round(global_p, 3),')\n')
+        pre_cat('PH assumption satisfied (all individual p >=', ph_threshold, ', global p =', round(global_p, 3),')\n')
       }
       break
     }
@@ -968,20 +1000,19 @@ run_cause_specific_ph <- function(time_var, event_var, label, sig_threshold = 0.
     violator <- rownames(ph_table)[violator_row]
     violator_p <- round(ph_table[violator_row, 'p'], 3)
     parent_var <- str_extract(violator, '^[a-z_]+(?=[A-Z(])|^[a-z_]+$')
-    cat('Stratifying ', parent_var, ' (p =', violator_p, ')\n')
+    pre_cat('Stratifying ', parent_var, ' (p =', violator_p, ')\n')
     covariate_vars <- covariate_vars[covariate_vars != parent_var]
     strata_vars <- c(strata_vars, parent_var)
     if(length(covariate_vars[covariate_vars != 'age']) == 0){
-      cat('WARNING: all primary covariates stratified', 
+      pre_cat('WARNING: all primary covariates stratified', 
           'Global PH p =', round(global_p, 3),'\n',
           'no HRs can be estimated, review model specifications')
       break
     }
   }
-  cat('Final model: \n')
-  if(length(strata_vars) > 0){
-    cat('Stratified variables (no HR):', paste(strata_vars, collapse = ', '), '\n')}
-  cat('Covariate variables (HR estimated):', paste(covariate_vars, collapse = ', '), '\n')
+  summary_text <- paste0('Final model:\n', if(length(strata_vars)>0)paste0('Stratified variables (no HR): ', paste(strata_vars, collapse = ', '), '\n'), ' Covariate variables (HR estimated): ', paste(covariate_vars, collapse = ', '), '\n')
+  pre_cat(summary_text)
+  
   cox_final <- cox_iter
   cox_tidy_raw <- tidy(cox_final, exponentiate = TRUE, conf.int = TRUE)
   cox_tidy_raw |>
@@ -996,7 +1027,13 @@ run_cause_specific_ph <- function(time_var, event_var, label, sig_threshold = 0.
         else{''},
         'HRs for stratified varaibles are not estimable')
     )|>
-    print()
+    kableExtra::kable_styling(
+      bootstrap_options = c('striped', 'hover', 'condensed'),
+      full_width = FALSE
+    ) |>
+    as.character() |>
+    cat()
+  
   selected_vars <- as.character(cox_tidy_raw |>
                                   filter(!grepl('^age$', term)) |>
                                   mutate(parent_var = str_extract(term, "^[a-z_]+(?=[A-Z(])|^[a-z_]+$")) |>
@@ -1011,8 +1048,14 @@ run_cause_specific_ph <- function(time_var, event_var, label, sig_threshold = 0.
                                   summarise(min_p = min(p.value, na.rm = TRUE), .groups = 'drop') |>
                                   filter(min_p >= sig_threshold) |>
                                   pull(parent_var))
-  cat('Exposures selected for visualisation:', paste(selected_vars, collapse =', '), '\n')
-  if(length(excluded_vars) > 0){cat('Exposures excluded:', paste(excluded_vars, collapse = ', '),'\n')}
+  
+  selection_text <- paste0(
+    'Exposures selected for visualisation: ', paste(selected_vars, collapse = ', '), '\n',
+    if (length(excluded_vars) >0 ) paste0('Exposures excluded: ', paste(excluded_vars, collapse = ', '), '\n'),
+    if (length(strata_vars) >0 ) paste0('Stratified (HRs not estimable): ', paste(strata_vars, collapse = ', '), '\n'))
+  pre_cat(selection_text)
+  
+ 
   
   tau_cs <- quantile(df_cs$cs_time, 0.90)
   rmst_results_all <- list()
@@ -1095,7 +1138,8 @@ run_cause_specific_ph <- function(time_var, event_var, label, sig_threshold = 0.
     full_width        = FALSE
   ) |>
   kableExtra::collapse_rows(columns = 1, valign = "top") |>
-      print()
+      as.character() |>
+      cat()
   }
   invisible(list(cox = cox_final, strata = strata_vars, covariates = covariate_vars, selected = selected_vars))
 }
@@ -1104,29 +1148,32 @@ run_cause_specific_ph <- function(time_var, event_var, label, sig_threshold = 0.
 ```{r}
 #| label: chd-cs-ph-results
 #| echo: false
-#| fig-cap: "Figures 12a-b. Cumulative Incidence of Heart Attacks by various significantly associated risk factors (PH-corrected)"
+#| fig-cap: "Figures 4e-f. Cumulative Incidence of Heart Attacks by various significantly associated risk factors (PH-corrected)"
 #| fig-height: 7
+#| results: asis
 results_chd_ph <- run_cause_specific_ph('chd_time', 'chd_event', 'Coronary Heart Disease')
 ```
 
 ```{r}
 #| label: cs-angina-ph-results
 #| echo: false
-#| fig-cap: "Figures 13a-d. Cumulative Incidence of Angina by various significantly associated risk factors (PH-corrected)"
+#| fig-cap: "Figures 5e-h. Cumulative Incidence of Angina by various significantly associated risk factors (PH-corrected)"
 #| fig-height: 7
+#| results: asis
 results_angina_ph <- run_cause_specific_ph('angina_time', 'angina_event', 'Angina', sig_threshold = 0.10)
 ```
 
 ```{r}
 #| label: mi-cs-ph-results
 #| echo: false
-#| fig-cap: "Figures 14a-b. Cumulative Incidence of Heart Attacks by various significantly associated risk factors (PH-corrected)"
+#| fig-cap: "Figures 6e-f. Cumulative Incidence of Heart Attacks by various significantly associated risk factors (PH-corrected)"
 #| fig-height: 7
+#| results: asis
 results_mi_ph <- run_cause_specific_ph('mi_time', 'mi_event', 'Heart Attack')
 ```
-Adjusting for the Proportionality Hazards assumption removes diabetes and sex from CHD analyses, and sex from heart attack analyses. Results are otherwise consistent and similar to previous analysis.
+Adjusting for the Proportionality Hazards assumption removes diabetes and sex from CHD analyses, and sex from heart attack analyses. No variables are removed from angina analyses following adjustment for PH assumptions. Results are otherwise consistent and similar to previous analysis.
 
----
+***
 ## 4. Discussion
 
 ### 4.1 Key Findings
@@ -1170,7 +1217,7 @@ Several methodological extensions would strengthen this analysis and are recomme
 
 **Pooled cohort equations validation.** The ACC/AHA Pooled Cohort Equations are the standard clinical tool for 10-year cardiovascular risk prediction in US adults. Comparing the discriminative performance (C-statistic) and calibration of the current model against the Pooled Cohort Equations would contextualise the findings within the clinical prediction literature and assess the added value of the individual risk factors examined here. With a larger event count that would come from a pooled cohort, PH violations for angina might become detectable if they exist. 
 
----
+***
 
 ## Appendix: Pooled Survey-Weighted Analysis
 
